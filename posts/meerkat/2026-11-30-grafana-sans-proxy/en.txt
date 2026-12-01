@@ -1,0 +1,33 @@
+Your Grafana sits behind an authentication proxy. It signs the person in, passes their name in a header… and their roles are managed somewhere else.
+
+Meerkat is an app-gateway: a single door, with its own access control, in front of your company's internal applications.
+
+A familiar story: Grafana behind an authentication proxy, or a forward-auth rule in the reverse proxy. Sign-in works. But the Viewer, Editor and Admin roles are managed separately in Grafana, there is one proxy per tool, and nothing lives in the same place.
+
+With Meerkat, Grafana keeps its auth proxy mode. On the Grafana side, a few environment variables, including:
+
+GF_AUTH_PROXY_ENABLED=true
+GF_AUTH_PROXY_HEADER_NAME=X-WEBAUTH-USER
+GF_AUTH_PROXY_HEADERS=Email:X-WEBAUTH-EMAIL Name:X-WEBAUTH-NAME Role:X-WEBAUTH-ROLE
+
+On the Meerkat side, a route on /grafana/**. In Identity, each fact goes under the header name Grafana reads, with the Headers mechanism.
+
+And the Grafana role is computed at the door, from the person's roles:
+
+{{if .Roles | .Keep "ROLE_ADMIN" "grafana-admin"}}Admin{{else if .Roles | .Keep "grafana-editor"}}Editor{{else}}Viewer{{end}}
+
+One route serves everybody, each at their own level. Grafana applies the role it receives on every request: a role changed in Meerkat is the role in Grafana at the next page.
+
+On the security side:
+→ the headers Meerkat sets are removed from the incoming request first, so a caller cannot forge them;
+→ Grafana must be reachable only through the gateway: no published port, no ingress of its own.
+
+The result: Grafana reads the same headers as before, nothing changes for it. Around it, its access rule, its roles and its traffic sit in the console alongside those of your other applications, and every change is in the audit log. The docs give the same recipe for other tools, such as GeoServer.
+
+All of this is in the Community edition, free, production included: the softwarity/meerkat-ce image, with a compose file in the installation docs.
+
+https://meerkat.softwarity.dev
+
+How many internal tools do you have behind an authentication proxy? And where do you manage their roles?
+
+#Grafana #Authentication #APIGateway #DevOps #PlatformEngineering
