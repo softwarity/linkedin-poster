@@ -1,0 +1,1 @@
+El editor de rutas de la consola de Meerkat, pestaña Security: quién puede llamar a la ruta (con sesión iniciada), los roles que dan acceso y las excepciones.
