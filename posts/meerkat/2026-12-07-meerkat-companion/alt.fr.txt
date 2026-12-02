@@ -1,0 +1,1 @@
+Quatre écrans de Meerkat Companion sur iPhone : la liste des appairages (Meerkat Demo, tenant Acme), le tableau de bord d'une application connectée, son menu (Dashboard, Sites, Notifications), et une notification native « North depot : battery low ».
