@@ -1,0 +1,33 @@
+Seu Grafana está atrás de um proxy de autenticação. Ele faz o login da pessoa, passa o nome dela em um cabeçalho… e os papéis dela são gerenciados em outro lugar.
+
+O Meerkat é um app-gateway: uma porta única, com seu controle de acesso, na frente das aplicações internas da sua empresa.
+
+Caso real: Grafana atrás de um proxy de autenticação, ou de uma regra de forward-auth no reverse proxy. O login funciona. Mas os papéis Viewer, Editor e Admin são gerenciados à parte no Grafana, existe um proxy por ferramenta e nada fica no mesmo lugar.
+
+Com o Meerkat, o Grafana mantém o seu modo auth proxy. Do lado do Grafana, algumas variáveis de ambiente, entre elas:
+
+GF_AUTH_PROXY_ENABLED=true
+GF_AUTH_PROXY_HEADER_NAME=X-WEBAUTH-USER
+GF_AUTH_PROXY_HEADERS=Email:X-WEBAUTH-EMAIL Name:X-WEBAUTH-NAME Role:X-WEBAUTH-ROLE
+
+Do lado do Meerkat, uma rota em /grafana/**. Em Identity, cada informação vai com o nome de cabeçalho que o Grafana lê, usando o mecanismo Headers.
+
+E o papel no Grafana é calculado na porta, a partir dos papéis da pessoa:
+
+{{if .Roles | .Keep "ROLE_ADMIN" "grafana-admin"}}Admin{{else if .Roles | .Keep "grafana-editor"}}Editor{{else}}Viewer{{end}}
+
+Uma única rota atende todo mundo, cada um no seu nível. O Grafana aplica o papel recebido a cada requisição: um papel alterado no Meerkat vira o papel no Grafana já na página seguinte.
+
+Quanto à segurança:
+→ os cabeçalhos que o Meerkat define são primeiro removidos da requisição de entrada: quem chama não consegue forjá-los;
+→ o Grafana só deve ser acessível pelo gateway: nenhuma porta publicada, nenhum ingress próprio.
+
+Resultado: o Grafana lê os mesmos cabeçalhos de antes, nada muda para ele. Em volta, a regra de acesso, os papéis e o tráfego dele ficam no console junto com os das outras aplicações, e cada alteração fica registrada no log de auditoria. A documentação traz a mesma receita para outras ferramentas, como o GeoServer.
+
+Tudo isso está na edição Community, gratuita, inclusive em produção: a imagem softwarity/meerkat-ce, com um arquivo compose na documentação de instalação.
+
+https://meerkat.softwarity.dev
+
+Quantas ferramentas internas você tem atrás de um proxy de autenticação? E onde gerencia os papéis delas?
+
+#Grafana #Authentication #APIGateway #DevOps #PlatformEngineering

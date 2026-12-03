@@ -1,0 +1,1 @@
+O editor de rotas do console do Meerkat, aba Security: quem pode chamar a rota (logado), os papéis que dão acesso e as exceções.
