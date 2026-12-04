@@ -1,0 +1,1 @@
+Der Routen-Editor in der Meerkat-Konsole, Tab Security: wer die Route aufrufen darf (angemeldet), die Rollen, die Zugriff gewähren, und die Ausnahmen.
