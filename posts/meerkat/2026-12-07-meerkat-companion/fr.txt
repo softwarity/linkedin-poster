@@ -1,0 +1,35 @@
+« On pourrait l'avoir sur le téléphone ? » Pour une application interne, c'est d'habitude le début d'un projet mobile à part entière.
+
+Meerkat est une app-gateway : une porte unique, avec son contrôle d'accès, devant les applications internes de votre entreprise. Meerkat Companion est son application mobile.
+
+Cas vécu : une application interne marche bien sur le web, et les équipes terrain la veulent sur leur téléphone. Ou il faut simplement leur envoyer une alerte. Il faut alors :
+→ un compte développeur Apple et Google, et la revue des stores ;
+→ une application à construire et à maintenir ;
+→ un moyen de s'y connecter, et un service de notifications push.
+
+Avec Meerkat Companion, ce n'est plus un projet mobile. C'est une seule application, publiée par Softwarity sur l'App Store et Google Play, et remplie par votre gateway.
+
+En trois gestes, un par personne concernée :
+1. l'administrateur, dans la console (Application, Mobile), active l'application et choisit les pages proposées sur téléphone et sur tablette ;
+2. chaque utilisateur installe Meerkat Companion, puis scanne le QR code de son profil ;
+3. vos services publient leurs notifications avec le canal mobile :
+
+"channels": ["web", "mobile"]
+
+Résultat :
+→ vos utilisateurs retrouvent ces pages connectés, au nom, au logo et aux couleurs de votre application, chacun ne voyant que celles que ses accès ouvrent ;
+→ rien à publier : ni compte Apple ou Google, ni revue, ni code mobile. Une page changée chez vous l'est dans l'application ;
+→ les notifications arrivent en natif, même application fermée, scellées de bout en bout pour leur appareil : le relais de push, Apple et Google ne voient qu'un « Nouvelle notification » neutre ;
+→ les administrateurs voient les téléphones appairés d'un compte et en retirent un, même perdu. Un compte désactivé emporte ses téléphones.
+
+En prime, l'approbation des connexions : la page de connexion affiche deux chiffres, la personne les tape sur son téléphone, et la biométrie du téléphone signe la réponse. Un push accepté par habitude n'approuve rien. Celle-ci est dans toutes les éditions, Community comprise.
+
+Le portail mobile et les notifications demandent l'édition Enterprise. Pour l'essayer, l'édition d'évaluation est tout Enterprise, gratuite, sans limite de durée, avec seulement une mention affichée :
+
+docker run -p 8080:8080 -p 9090:9090 -e MEERKAT_ADMIN_PASSWORD=choose-one softwarity/meerkat
+
+https://meerkat.softwarity.dev
+
+Combien de vos applications internes vos utilisateurs aimeraient-ils avoir sur leur téléphone ? Et qu'est-ce qui vous a retenu jusqu'ici ?
+
+#MobileApps #PushNotifications #MFA #APIGateway #PlatformEngineering
