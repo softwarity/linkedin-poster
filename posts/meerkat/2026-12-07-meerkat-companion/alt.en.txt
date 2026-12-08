@@ -1,0 +1,1 @@
+Four screens of Meerkat Companion on an iPhone: the list of pairings (Meerkat Demo, Acme tenant), the dashboard of a signed-in application, its menu (Dashboard, Sites, Notifications), and a native notification from North depot: "Battery low: 12% left."

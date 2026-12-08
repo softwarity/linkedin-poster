@@ -1,0 +1,35 @@
+"Could we have it on our phones?" For an internal application, that question usually kicks off a whole mobile project.
+
+Meerkat is an app-gateway: a single door, with its own access control, in front of your company's internal applications. Meerkat Companion is its mobile app.
+
+A familiar story: an internal application works well on the web, and the field teams want it on their phones. Or you just need to send them an alert. That means:
+→ an Apple and a Google developer account, and the store review;
+→ an app to build and maintain;
+→ a way to sign in on it, and a push notification service.
+
+With Meerkat Companion, it is no longer a mobile project. It is one app, published by Softwarity on the App Store and Google Play, and filled by your gateway.
+
+Three steps, one per person involved:
+1. the administrator, in the console (Application, Mobile), turns the app on and chooses the pages offered on phones and tablets;
+2. each user installs Meerkat Companion, then scans the QR code from their profile;
+3. your services publish their notifications with the mobile channel:
+
+"channels": ["web", "mobile"]
+
+The result:
+→ your users find those pages already signed in, under your application's name, logo and colours, each person seeing only the pages their access opens;
+→ nothing to publish: no Apple or Google account, no review, no mobile code. A page you change on your side is changed in the app;
+→ notifications arrive natively, even with the app closed, sealed end to end for their device: the push relay, Apple and Google only see a neutral "New notification";
+→ administrators see an account's paired phones and remove one, even a lost one. A disabled account takes its phones with it.
+
+On top of that, sign-in approval: the sign-in page shows two digits, the person types them on their phone, and the phone's biometrics sign the answer. A push accepted out of habit approves nothing. This one is in every edition, Community included.
+
+The mobile portal and the notifications need the Enterprise edition. To try it, the evaluation edition is all of Enterprise, free, with no time limit, and only a notice on the pages:
+
+docker run -p 8080:8080 -p 9090:9090 -e MEERKAT_ADMIN_PASSWORD=choose-one softwarity/meerkat
+
+https://meerkat.softwarity.dev
+
+How many of your internal applications would your users like to have on their phones? And what has held you back so far?
+
+#MobileApps #PushNotifications #MFA #APIGateway #PlatformEngineering
