@@ -1,0 +1,35 @@
+„Können wir das auch aufs Handy bekommen?“ Bei einer internen Anwendung ist das meist der Startschuss für ein komplettes Mobile-Projekt.
+
+Meerkat ist ein App-Gateway: ein zentraler Zugang mit Zugriffskontrolle vor den internen Anwendungen Ihres Unternehmens. Meerkat Companion ist seine mobile App.
+
+Ein echter Fall: Eine interne Anwendung läuft gut im Web, und die Teams im Außendienst wollen sie auf dem Smartphone. Oder Sie müssen ihnen einfach eine Warnung schicken. Dafür braucht es:
+→ ein Entwicklerkonto bei Apple und bei Google, dazu das Store-Review;
+→ eine App, die gebaut und gepflegt werden muss;
+→ eine Möglichkeit, sich darin anzumelden, und einen Push-Dienst.
+
+Mit Meerkat Companion ist das kein Mobile-Projekt mehr. Es ist eine einzige App, von Softwarity im App Store und bei Google Play veröffentlicht und von Ihrem Gateway befüllt.
+
+Drei Schritte, einer pro beteiligter Person:
+1. Der Administrator aktiviert die App in der Konsole (Application, Mobile) und wählt die Seiten, die auf Smartphone und Tablet angeboten werden.
+2. Jeder Nutzer installiert Meerkat Companion und scannt den QR-Code aus seinem Profil.
+3. Ihre Services veröffentlichen ihre Benachrichtigungen mit dem Mobile-Kanal:
+
+"channels": ["web", "mobile"]
+
+Das Ergebnis:
+→ Ihre Nutzer finden diese Seiten bereits angemeldet vor, mit Namen, Logo und Farben Ihrer Anwendung, und jeder sieht nur die Seiten, die seine Berechtigungen freigeben.
+→ Nichts zu veröffentlichen: kein Konto bei Apple oder Google, kein Review, kein mobiler Code. Eine Seite, die Sie bei sich ändern, ist auch in der App geändert.
+→ Benachrichtigungen kommen nativ an, auch bei geschlossener App, Ende-zu-Ende versiegelt für ihr Gerät: Das Push-Relay, Apple und Google sehen nur ein neutrales „Neue Benachrichtigung“.
+→ Administratoren sehen die gekoppelten Smartphones eines Kontos und entfernen eines, auch ein verlorenes. Ein deaktiviertes Konto nimmt seine Smartphones mit.
+
+Dazu kommt die Anmeldefreigabe: Die Anmeldeseite zeigt zwei Ziffern, die Person tippt sie auf ihrem Smartphone ein, und die Biometrie des Geräts signiert die Antwort. Ein aus Gewohnheit bestätigter Push gibt nichts frei. Diese Funktion ist in allen Editionen enthalten, auch in Community.
+
+Das mobile Portal und die Benachrichtigungen erfordern die Enterprise-Edition. Zum Ausprobieren gibt es die Evaluierungsedition: der volle Enterprise-Umfang, kostenlos, ohne zeitliche Begrenzung, nur mit einem Hinweis auf den Seiten:
+
+docker run -p 8080:8080 -p 9090:9090 -e MEERKAT_ADMIN_PASSWORD=choose-one softwarity/meerkat
+
+https://meerkat.softwarity.dev
+
+Wie viele Ihrer internen Anwendungen hätten Ihre Nutzer gern auf dem Smartphone? Und was hat Sie bisher davon abgehalten?
+
+#MobileApps #PushNotifications #MFA #APIGateway #PlatformEngineering
