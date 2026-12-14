@@ -1,0 +1,28 @@
+Plusieurs clients sur la même application, et chaque service qui reçoit un identifiant de client en paramètre. Il suffit d'un oubli pour qu'un client voie les données d'un autre.
+
+Meerkat est une app-gateway : une porte unique, avec son contrôle d'accès, devant les applications internes de votre entreprise.
+
+Cas vécu : la même application sert plusieurs clients, ou plusieurs filiales, qui ne doivent pas se voir. Chaque service doit vérifier que l'identifiant reçu est bien celui de l'appelant. Une requête oubliée, et l'isolation tombe.
+
+Avec Meerkat, la séparation se fait à la porte. Chaque client est un tenant, avec :
+→ ses membres, administrateurs ou utilisateurs ;
+→ ses groupes, qui donnent des rôles ;
+→ son propriétaire et ses réglages (durée de session…).
+
+Un administrateur de tenant gère ses membres, ses groupes et ses règles depuis la console, et rien en dehors.
+
+À la connexion, une personne qui n'a qu'une appartenance entre directement. Avec plusieurs, elle choisit, et peut changer ensuite depuis le bouton utilisateur.
+
+Le point clé : le tenant voyage avec la requête, à côté de l'identité et des rôles, dans le JWT signé ou les en-têtes que la route envoie (X-Tenant: Acme, par exemple). Les règles de route et par endpoint sont jugées dans ce tenant. Votre service apprend dans quel tenant travaille l'appelant comme un fait, pas comme un paramètre choisi par l'appelant.
+
+En prime, une règle de groupe peut faire d'un groupe d'annuaire, d'une équipe GitHub ou d'un claim OpenID Connect une appartenance, à chaque connexion.
+
+Plusieurs tenants demandent l'édition Enterprise ; l'édition Community sert un seul tenant. Pour l'essayer, l'édition d'évaluation est tout Enterprise, gratuite, sans limite de durée, avec seulement une mention affichée :
+
+docker run -p 8080:8080 -p 9090:9090 -e MEERKAT_ADMIN_PASSWORD=choose-one softwarity/meerkat
+
+https://meerkat.softwarity.dev
+
+Chez vous, l'isolation entre clients se joue dans chaque service, ou en amont ?
+
+#MultiTenancy #SaaS #APIGateway #IAM #PlatformEngineering
