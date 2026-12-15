@@ -1,0 +1,1 @@
+The console of a tenant administrator, Acme Corp: its members, their groups (Finance, Front desk, Warehouse) and their last sign-in, with no other tenant visible.

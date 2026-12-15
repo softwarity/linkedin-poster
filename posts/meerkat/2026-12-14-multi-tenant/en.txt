@@ -1,0 +1,28 @@
+Several customers on the same application, and every service receiving a customer ID as a parameter. One oversight is all it takes for a customer to see another's data.
+
+Meerkat is an app-gateway: a single door, with its own access control, in front of your company's internal applications.
+
+A familiar story: the same application serves several customers, or several subsidiaries, who must not see each other. Each service has to check that the ID it receives really belongs to the caller. Forget it in one query, and the isolation is gone.
+
+With Meerkat, they are kept apart at the door. Each customer is a tenant, with:
+→ its members, administrators or users;
+→ its groups, which grant roles;
+→ its owner and its own settings (session lifetime…).
+
+A tenant administrator manages its members, groups and group rules from the console, and nothing outside it.
+
+At sign-in, a person with a single membership goes straight in. A person with several chooses one, and can switch later from the user button.
+
+The key point: the tenant travels with the request, beside the identity and the roles, in the signed JWT or the headers the route sends (X-Tenant: Acme, for instance). Route rules and per-endpoint rules are answered in that tenant. Your service learns which tenant the caller works in as a fact, not as a parameter the caller chose.
+
+On top of that, a group rule can turn a directory group, a GitHub team or an OpenID Connect claim into a membership, at each sign-in.
+
+Several tenants need the Enterprise edition; the Community edition serves a single tenant. To try it, the evaluation edition is all of Enterprise, free, with no time limit, and only a notice on the pages:
+
+docker run -p 8080:8080 -p 9090:9090 -e MEERKAT_ADMIN_PASSWORD=choose-one softwarity/meerkat
+
+https://meerkat.softwarity.dev
+
+Where does isolation between customers live in your stack: in each service, or upstream?
+
+#MultiTenancy #SaaS #APIGateway #IAM #PlatformEngineering
