@@ -1,0 +1,28 @@
+Varios clientes en la misma aplicación, y cada servicio recibe un identificador de cliente como parámetro. Basta un descuido para que un cliente vea los datos de otro.
+
+Meerkat es una app-gateway: una puerta única, con su control de acceso, delante de las aplicaciones internas de su empresa.
+
+Un caso real: la misma aplicación atiende a varios clientes, o a varias filiales, que no deben verse entre sí. Cada servicio tiene que comprobar que el identificador recibido pertenece de verdad a quien llama. Basta con olvidarlo en una sola consulta para que el aislamiento se pierda.
+
+Con Meerkat, la separación se hace en la puerta. Cada cliente es un tenant, con:
+→ sus miembros, administradores o usuarios;
+→ sus grupos, que otorgan roles;
+→ su propietario y su propia configuración (duración de la sesión…).
+
+Un administrador de tenant gestiona sus miembros, sus grupos y sus reglas desde la consola, y nada fuera de él.
+
+Al iniciar sesión, una persona con una sola membresía entra directamente. Si tiene varias, elige una y puede cambiar después desde el botón de usuario.
+
+Lo esencial: el tenant viaja con la solicitud, junto a la identidad y los roles, en el JWT firmado o en las cabeceras que envía la ruta (X-Tenant: Acme, por ejemplo). Las reglas de ruta y por endpoint se evalúan en ese tenant. Su servicio sabe en qué tenant trabaja quien llama como un hecho, no como un parámetro elegido por quien llama.
+
+Además, una regla de grupo puede convertir un grupo del directorio, un equipo de GitHub o un claim de OpenID Connect en una membresía, en cada inicio de sesión.
+
+Varios tenants requieren la edición Enterprise; la edición Community atiende a un solo tenant. Para probarla, la edición de evaluación es todo Enterprise, gratuita, sin límite de tiempo, con solo una mención visible en las páginas:
+
+docker run -p 8080:8080 -p 9090:9090 -e MEERKAT_ADMIN_PASSWORD=choose-one softwarity/meerkat
+
+https://meerkat.softwarity.dev
+
+En su caso, ¿el aislamiento entre clientes se resuelve en cada servicio o antes de llegar a ellos?
+
+#MultiTenancy #SaaS #APIGateway #IAM #PlatformEngineering
