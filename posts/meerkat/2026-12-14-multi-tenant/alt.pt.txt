@@ -1,0 +1,1 @@
+O console de uma administradora de tenant, Acme Corp: seus membros, os grupos deles (Finance, Front desk, Warehouse) e o último login de cada um, sem nenhum outro tenant visível.

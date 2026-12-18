@@ -1,0 +1,28 @@
+Vários clientes na mesma aplicação, e cada serviço recebendo um identificador de cliente como parâmetro. Basta um descuido para um cliente ver os dados de outro.
+
+O Meerkat é um app-gateway: uma porta única, com seu controle de acesso, na frente das aplicações internas da sua empresa.
+
+Caso real: a mesma aplicação atende vários clientes, ou várias filiais, que não podem se enxergar. Cada serviço precisa conferir se o identificador recebido pertence mesmo a quem está chamando. Basta esquecer isso em uma única consulta, e o isolamento cai.
+
+Com o Meerkat, a separação acontece na porta. Cada cliente é um tenant, com:
+→ seus membros, administradores ou usuários;
+→ seus grupos, que concedem papéis;
+→ seu proprietário e suas próprias configurações (duração da sessão…).
+
+Um administrador de tenant gerencia os membros, os grupos e as regras de grupo pelo console, e nada fora dele.
+
+No login, quem tem um único vínculo entra direto. Quem tem vários escolhe um, e pode trocar depois pelo botão de usuário.
+
+O ponto principal: o tenant viaja com a requisição, junto com a identidade e os papéis, no JWT assinado ou nos cabeçalhos que a rota envia (X-Tenant: Acme, por exemplo). As regras de rota e por endpoint são avaliadas nesse tenant. Seu serviço fica sabendo em qual tenant quem chama está trabalhando como um fato, e não como um parâmetro escolhido por quem chama.
+
+Além disso, uma regra de grupo pode transformar um grupo do diretório, um time do GitHub ou um claim do OpenID Connect em um vínculo, a cada login.
+
+Vários tenants exigem a edição Enterprise; a edição Community atende um único tenant. Para testar, a edição de avaliação é o Enterprise completo, gratuita, sem limite de tempo, só com um aviso exibido nas páginas:
+
+docker run -p 8080:8080 -p 9090:9090 -e MEERKAT_ADMIN_PASSWORD=choose-one softwarity/meerkat
+
+https://meerkat.softwarity.dev
+
+E no seu caso, o isolamento entre clientes fica em cada serviço, ou antes de chegar neles?
+
+#MultiTenancy #SaaS #APIGateway #IAM #PlatformEngineering
