@@ -6,15 +6,15 @@
 
 **Avec Meerkat** :
 - **Préparation** : un administrateur marque l'utilisateur comme développeur. Le développeur ajoute sa clé SSH publique à son compte Meerkat (Profil, Développeur).
-- **La commande**, exacte, sur sa propre ligne :
+- **La commande**, sur sa propre ligne. Elle est tirée de `product/dev-mode.md`, mais avec `user-api` comme nom de service : ne jamais reprendre le nom de service de la doc.
 
 ```
-plug -p <gateway-host> -s user-mng-service:8080:3000 npm run start
+plug -p <gateway-host> -s user-api:8080:3000 npm run start
 ```
 
 - **Ce qui se passe** :
   - le service local appelle les autres services par leur nom, comme s'il tournait dans le cluster ;
-  - le trafic destiné à `user-mng-service` part vers sa machine, et toutes les routes qui l'utilisent suivent d'elles-mêmes ;
+  - le trafic destiné à `user-api` part vers sa machine, et toutes les routes qui l'utilisent suivent d'elles-mêmes ;
   - quand il arrête le processus, le service déployé revient.
 - **La différence avec un tunnel seul** : chaque développeur a sa propre clé, donc la substitution est nommée (« checkout, par Alice »). Une page le dit à la connexion, et un bandeau le rappelle sur chaque page, en direct.
   - Retirer la clé ou le rôle de développeur ferme le tunnel en quelques secondes.

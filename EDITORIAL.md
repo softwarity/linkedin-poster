@@ -72,7 +72,7 @@ Exemple de référence, pour plug :
 >
 > Compass se connecte à mongodb:27017, par son nom, comme n'importe quel service du cluster. Je ferme Compass : tout est comme avant.
 
-Une commande doit être exacte au caractère près : la tirer de la doc, jamais de mémoire. Exception connue : la doc affirme que `open -a` ne fonctionne pas avec `plug -c` sur macOS, alors que François a vérifié que si (2026-09-24). Pour lancer une app macOS, écrire donc `plug -c open -a <App>`.
+Une commande doit être exacte au caractère près : la tirer de la doc, jamais de mémoire. **Seule exception, les noms de service** dans les exemples : toujours un nom générique (`user-api`, `orders`, `billing`, `checkout`…), jamais celui que donne la doc, même recopié tel quel. Certains noms de la doc viennent de vrais projets clients et ne doivent jamais apparaître dans un post. Exception connue : la doc affirme que `open -a` ne fonctionne pas avec `plug -c` sur macOS, alors que François a vérifié que si (2026-09-24). Pour lancer une app macOS, écrire donc `plug -c open -a <App>`.
 
 ## Style
 
