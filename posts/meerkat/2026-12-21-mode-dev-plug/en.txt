@@ -1,0 +1,32 @@
+The cluster holds all the services and all the data. Rebuilding that on a laptop is hard, sometimes forbidden. And when someone plugs their machine in place of a shared service, everyone else wonders why checkout is acting strange.
+
+Meerkat is an app-gateway: a single door, with its own access control, in front of your company's internal applications. Its dev mode relies on plug, which runs a local process as if it were a member of the cluster.
+
+A familiar story: I need to work on user-api, against the cluster's real data.
+
+Once and for all, an administrator gave me the developer capability, and I deposited my machine's public key on my Meerkat profile (user menu, Developer, plug key).
+
+Then, on my machine:
+
+plug -p <gateway-host> -s user-api:8080:3000 npm run start
+
+→ my local service calls the other services by their names, as if it ran inside the cluster;
+→ traffic meant for user-api goes to my machine, and every route that uses it follows on its own;
+→ I stop the process: the deployed service is back.
+
+The difference from a plain tunnel: each developer has their own key, so the substitution is named. "checkout, by Alice" rather than "checkout, by somebody". A page says so at sign-in, and a strip repeats it at the bottom of every page, live.
+• Removing the key or the developer capability closes the tunnel within seconds.
+• The audit trail keeps the opening and the end of each session.
+
+On top of that, in every edition: the developers' Swagger, at /meerkat/apidocs. Every API in one place, called through the gateway. Try it out can act as a given user, as groups or as roles: "what does this API answer someone who only has this role?"
+
+plug is free and runs beside any stack. Integrated into Meerkat, with a key per developer, it is part of the Team and Enterprise editions. To try it, the evaluation edition is free:
+
+docker run -p 8080:8080 -p 9090:9090 -e MEERKAT_ADMIN_PASSWORD=choose-one softwarity/meerkat
+
+https://meerkat.softwarity.dev
+https://plug.softwarity.dev
+
+How do you test a service against the cluster's real data today? And how do your teammates know it's your version answering?
+
+#DeveloperExperience #Kubernetes #APIGateway #PlatformEngineering #DevTools
