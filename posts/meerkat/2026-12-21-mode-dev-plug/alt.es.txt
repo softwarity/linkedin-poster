@@ -1,0 +1,1 @@
+La página Plug de la consola de Meerkat: los pasos para conectar el equipo de un desarrollador al clúster, desde la instalación de plug hasta el comando que sustituye un servicio.

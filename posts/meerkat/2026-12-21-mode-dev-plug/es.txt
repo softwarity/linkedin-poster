@@ -1,0 +1,32 @@
+El clúster contiene todos los servicios y todos los datos. Reconstruirlo en una laptop es difícil, a veces está prohibido. Y cuando alguien conecta su equipo en lugar de un servicio compartido, los demás se preguntan por qué checkout responde de forma extraña.
+
+Meerkat es una app-gateway: una puerta única, con su propio control de acceso, delante de las aplicaciones internas de su empresa. Su modo desarrollo se apoya en plug, que ejecuta un proceso local como si fuera miembro del clúster.
+
+Un caso real: tengo que trabajar en user-api, con los datos reales del clúster.
+
+Una sola vez, un administrador me dio la capacidad de desarrollador, y yo agregué la clave pública de mi equipo a mi perfil de Meerkat (menú de usuario, Desarrollador, clave plug).
+
+Después, en mi máquina:
+
+plug -p <gateway-host> -s user-api:8080:3000 npm run start
+
+→ mi servicio local llama a los demás servicios por su nombre, como si se ejecutara dentro del clúster;
+→ el tráfico destinado a user-api va a mi máquina, y todas las rutas que lo usan lo siguen por sí solas;
+→ detengo el proceso: vuelve el servicio desplegado.
+
+La diferencia con un simple túnel: cada desarrollador tiene su propia clave, así que la sustitución lleva nombre. «checkout, por Alice» en vez de «checkout, por alguien». Una página lo indica al iniciar sesión, y una franja lo recuerda al pie de cada página, en tiempo real.
+• Quitar la clave o la capacidad de desarrollador cierra el túnel en pocos segundos.
+• El registro de auditoría guarda la apertura y el cierre de cada sesión.
+
+Además, en todas las ediciones: el Swagger de los desarrolladores, en /meerkat/apidocs. Todas las API en un mismo lugar, llamadas a través de la gateway. Try it out puede actuar como un usuario, unos grupos o unos roles determinados: «¿qué le responde esta API a alguien que solo tiene este rol?»
+
+plug es gratuito y funciona junto a cualquier stack. Integrado en Meerkat, con una clave por desarrollador, forma parte de las ediciones Team y Enterprise. Para probarlo, la edición de evaluación es gratuita:
+
+docker run -p 8080:8080 -p 9090:9090 -e MEERKAT_ADMIN_PASSWORD=choose-one softwarity/meerkat
+
+https://meerkat.softwarity.dev
+https://plug.softwarity.dev
+
+¿Cómo prueban hoy un servicio contra los datos reales del clúster? ¿Y cómo saben sus colegas que es su versión la que responde?
+
+#DeveloperExperience #Kubernetes #APIGateway #PlatformEngineering #DevTools
