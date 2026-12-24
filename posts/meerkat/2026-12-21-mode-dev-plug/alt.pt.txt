@@ -1,0 +1,1 @@
+A página Plug do console do Meerkat: os passos para conectar a máquina de um desenvolvedor ao cluster, da instalação do plug ao comando que substitui um serviço.
