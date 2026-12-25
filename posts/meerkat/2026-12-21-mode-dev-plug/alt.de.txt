@@ -1,0 +1,1 @@
+Die Plug-Seite der Meerkat-Konsole: die Schritte, um den Rechner eines Entwicklers mit dem Cluster zu verbinden, von der Installation von plug bis zum Befehl, der einen Service ersetzt.
