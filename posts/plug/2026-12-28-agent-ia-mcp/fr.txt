@@ -1,0 +1,27 @@
+Votre agent IA de code écrit le service, mais il ne voit pas le cluster. Quand le service ne joint pas sa base, il devine. Il y a plus simple.
+
+plug fait tourner un process local comme s'il était dans votre cluster Docker, Compose, Swarm ou Kubernetes.
+
+Cas vécu : je branche orders sur le cluster Kubernetes de dev, et il ne joint pas sa base. Mon agent relit le code, propose de changer l'URL, d'ajouter un timeout… Il ne sait ni quelles variables le service reçoit, ni ce que plug a vérifié.
+
+Une ligne, une fois pour toutes :
+
+claude mcp add --scope user plug -- plug mcp
+
+Je lui pose la question : pourquoi orders ne joint pas sa base quand je le branche avec plug ? Cette fois, il lit :
+→ doctor, contrôle par contrôle : un avertissement, l'agent plug n'a pas le droit d'exec dans les pods, donc les variables qui viennent d'un Secret arrivent vides, avec la commande kubectl patch qui corrige
+→ env_of orders : DB_PASSWORD est vide, parce qu'il vient d'un Secret
+
+Il conclut et propose le correctif, au lieu de deviner.
+
+Ce que je retiens :
+→ une seule entrée couvre tous les clusters que ma machine connaît
+→ les outils lisent, ils n'ouvrent aucun tunnel ; les valeurs qui ressemblent à des secrets sont masquées par défaut
+→ c'est un serveur MCP en stdio, rien n'écoute sur un port. Il se déclare de la même façon dans Cursor, VS Code (Copilot) ou Windsurf : la commande plug, l'argument mcp
+
+Le code source est sur GitHub : https://github.com/softwarity/plug
+La doc : https://plug.softwarity.dev
+
+Et vous, que voit votre agent IA de votre cluster quand il vous aide à déboguer ?
+
+#DevOps #Kubernetes #AI #MCP #DeveloperExperience
