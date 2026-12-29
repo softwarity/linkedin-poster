@@ -1,0 +1,27 @@
+Your AI coding agent writes the service, but it can't see the cluster. When the service can't reach its database, the agent guesses. There's a simpler way.
+
+plug runs a local process as if it were inside your Docker, Compose, Swarm or Kubernetes cluster.
+
+A familiar story: I plug orders into the dev Kubernetes cluster, and it can't reach its database. My agent rereads the code, suggests changing the URL, adding a timeout… It doesn't know which variables the service receives, or what plug has checked.
+
+One line, once and for all:
+
+claude mcp add --scope user plug -- plug mcp
+
+I ask it: why does orders not reach its database when I plug it in? This time, it reads:
+→ doctor, check by check: one warning, the plug agent isn't allowed to exec into pods, so variables that come from a Secret arrive empty, with the kubectl patch command that fixes it
+→ env_of orders: DB_PASSWORD is empty, because it comes from a Secret
+
+It draws the conclusion and proposes the fix, instead of guessing.
+
+What I take away:
+→ a single entry covers every cluster my machine knows
+→ the tools read, they don't open a tunnel; secret-looking values are masked by default
+→ it's an MCP server over stdio, nothing listens on a port. You declare it the same way in Cursor, VS Code (Copilot) or Windsurf: the command plug, the argument mcp
+
+The source code is on GitHub: https://github.com/softwarity/plug
+Docs: https://plug.softwarity.dev
+
+What does your AI agent see of your cluster when it helps you debug?
+
+#DevOps #Kubernetes #AI #MCP #DeveloperExperience
