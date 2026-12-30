@@ -1,0 +1,27 @@
+Su agente de IA de código escribe el servicio, pero no ve el clúster. Cuando el servicio no llega a su base de datos, el agente adivina. Hay una forma más sencilla.
+
+plug ejecuta un proceso local como si estuviera dentro de su clúster Docker, Compose, Swarm o Kubernetes.
+
+Un caso real: conecto orders al clúster Kubernetes de desarrollo, y no llega a su base de datos. Mi agente relee el código, sugiere cambiar la URL, agregar un timeout… No sabe qué variables recibe el servicio ni qué verificó plug.
+
+Una línea, una sola vez:
+
+claude mcp add --scope user plug -- plug mcp
+
+Le pregunto: ¿por qué orders no llega a su base de datos cuando lo conecto con plug? Esta vez, lee:
+→ doctor, verificación por verificación: una advertencia, el agente de plug no tiene permiso para hacer exec en los pods, así que las variables que vienen de un Secret llegan vacías, con el comando kubectl patch que lo corrige
+→ env_of orders: DB_PASSWORD está vacía, porque viene de un Secret
+
+Saca la conclusión y propone la corrección, en lugar de adivinar.
+
+Con qué me quedo:
+→ una sola entrada cubre todos los clústeres que conoce mi máquina
+→ las herramientas leen, no abren ningún túnel; los valores que parecen secretos se ocultan por defecto
+→ es un servidor MCP por stdio, nada escucha en un puerto. Se declara igual en Cursor, VS Code (Copilot) o Windsurf: el comando plug, el argumento mcp
+
+El código fuente está en GitHub: https://github.com/softwarity/plug
+Documentación: https://plug.softwarity.dev
+
+Y usted, ¿qué ve su agente de IA de su clúster cuando le ayuda a depurar?
+
+#DevOps #Kubernetes #AI #MCP #DeveloperExperience
