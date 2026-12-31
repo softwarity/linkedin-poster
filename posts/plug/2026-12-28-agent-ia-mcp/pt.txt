@@ -1,0 +1,27 @@
+Seu agente de IA de código escreve o serviço, mas não enxerga o cluster. Quando o serviço não consegue acessar o banco de dados, ele chuta. Existe um jeito mais simples.
+
+O plug roda um processo local como se ele estivesse dentro do seu cluster Docker, Compose, Swarm ou Kubernetes.
+
+Um caso real: conecto o orders ao cluster Kubernetes de desenvolvimento, e ele não consegue acessar o banco. Meu agente relê o código, sugere trocar a URL, adicionar um timeout… Ele não sabe quais variáveis o serviço recebe, nem o que o plug verificou.
+
+Uma linha, uma vez só:
+
+claude mcp add --scope user plug -- plug mcp
+
+Faço a pergunta: por que o orders não acessa o banco quando eu o conecto com o plug? Desta vez, ele lê:
+→ doctor, verificação por verificação: um aviso, o agente do plug não tem permissão para fazer exec nos pods, então as variáveis que vêm de um Secret chegam vazias, com o comando kubectl patch que corrige isso
+→ env_of orders: DB_PASSWORD está vazia, porque vem de um Secret
+
+Ele chega à conclusão e propõe a correção, em vez de chutar.
+
+O que eu levo disso:
+→ uma única entrada cobre todos os clusters que a minha máquina conhece
+→ as ferramentas só leem, não abrem nenhum túnel; valores que parecem segredos são mascarados por padrão
+→ é um servidor MCP via stdio, nada fica escutando em uma porta. Ele é declarado do mesmo jeito no Cursor, no VS Code (Copilot) ou no Windsurf: o comando plug, o argumento mcp
+
+O código-fonte está no GitHub: https://github.com/softwarity/plug
+Documentação: https://plug.softwarity.dev
+
+E você, o que o seu agente de IA enxerga do seu cluster quando te ajuda a depurar?
+
+#DevOps #Kubernetes #AI #MCP #DeveloperExperience
