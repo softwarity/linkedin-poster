@@ -1,0 +1,28 @@
+Un bon outil, on le reconnaît à ceci : on l'installe une fois, et on l'oublie.
+
+polyglot en fait partie. Il sert toutes les langues d'une application Angular i18n derrière un seul port de dev. Je l'utilise depuis longtemps.
+
+Cas vécu : mon appli Angular est en trois langues (en, fr, vi). Mais ng serve n'en sert qu'une à la fois. Pour voir l'URL telle qu'elle sera en production, avec /fr/ et /vi/, il faudrait un ng serve par langue, un port par langue, et un proxy à monter soi-même.
+
+Avec polyglot, une seule fois :
+
+npm i -D @softwarity/polyglot
+npx polyglot init
+
+Puis, à chaque session :
+
+npm run start:i18n
+
+polyglot lit l'angular.json, lance un ng serve par langue sur un port privé et place un seul proxy devant. Tout répond sur localhost:4200, en /en/, /fr/ et /vi/, comme sur le site déployé. Pas de port à retenir, pas de proxy à écrire.
+
+Ce que je retiens :
+→ il part de la configuration Angular i18n déjà dans le projet
+→ en script ou en conteneur, --locales=all supprime la question au démarrage
+→ quand je l'arrête, tous les ng serve s'arrêtent avec lui
+
+Le code source est sur GitHub : https://github.com/softwarity/polyglot
+La doc : https://softwarity.github.io/polyglot/
+
+Et vous, combien de ports gardez-vous ouverts pour tester vos langues ?
+
+#Angular #i18n #DeveloperExperience #DevTools

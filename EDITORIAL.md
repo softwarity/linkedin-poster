@@ -24,6 +24,8 @@ done | sort -u
 
 **Projets en pause** : aucun pour l'instant. Un projet listé ici ne reçoit aucun post, même planifié.
 
+**Sujets hors rotation** : tout ce qui est sous `posts/polyglot/` est écrit à la main par François avec Claude, en `fr` et `en` seulement. La tâche l'ignore complètement : ces fichiers ne comptent ni pour « le sujet le plus récent », ni pour l'alternance plug / Meerkat, et elle n'écrit jamais de langue manquante pour ces sujets.
+
 ## Projets et sources autorisées
 
 Ne rien affirmer qui ne figure pas dans ces sources publiques : pas de chiffres, de clients, de benchmarks ni de fonctionnalités inventés.
