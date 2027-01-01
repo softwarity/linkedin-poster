@@ -1,0 +1,27 @@
+Ihr KI-Coding-Agent schreibt den Service, aber den Cluster sieht er nicht. Wenn der Service seine Datenbank nicht erreicht, rät er. Es geht einfacher.
+
+plug lässt einen lokalen Prozess laufen, als befände er sich in Ihrem Docker-, Compose-, Swarm- oder Kubernetes-Cluster.
+
+Ein Fall aus der Praxis: Ich verbinde orders mit dem Kubernetes-Dev-Cluster, und der Service erreicht seine Datenbank nicht. Mein Agent liest den Code noch einmal, schlägt vor, die URL zu ändern, einen Timeout hinzuzufügen … Er weiß weder, welche Variablen der Service bekommt, noch, was plug geprüft hat.
+
+Eine Zeile, ein für alle Mal:
+
+claude mcp add --scope user plug -- plug mcp
+
+Ich frage ihn: Warum erreicht orders seine Datenbank nicht, wenn ich ihn mit plug verbinde? Diesmal liest er:
+→ doctor, Prüfung für Prüfung: eine Warnung, der plug-Agent darf kein exec in den Pods ausführen, deshalb kommen Variablen aus einem Secret leer an, dazu der kubectl-patch-Befehl, der das behebt
+→ env_of orders: DB_PASSWORD ist leer, weil der Wert aus einem Secret stammt
+
+Er zieht den Schluss und schlägt die Korrektur vor, statt zu raten.
+
+Was ich mitnehme:
+→ Ein einziger Eintrag deckt alle Cluster ab, die mein Rechner kennt
+→ Die Tools lesen nur, sie öffnen keinen Tunnel; Werte, die wie Secrets aussehen, werden standardmäßig maskiert
+→ Es ist ein MCP-Server über stdio, nichts lauscht auf einem Port. In Cursor, VS Code (Copilot) oder Windsurf wird er genauso eingetragen: der Befehl plug, das Argument mcp
+
+Der Quellcode ist auf GitHub: https://github.com/softwarity/plug
+Doku: https://plug.softwarity.dev
+
+Und Sie, was sieht Ihr KI-Agent von Ihrem Cluster, wenn er Ihnen beim Debuggen hilft?
+
+#DevOps #Kubernetes #AI #MCP #DeveloperExperience
